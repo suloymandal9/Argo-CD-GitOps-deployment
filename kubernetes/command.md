@@ -82,7 +82,9 @@ Dashboard steps — no CLI command required in the lecture
 
 ### Verify Application Deployment
 kubectl get pods
+
 kubectl get deployments
+
 kubectl get svc
 
 ### Access Voting & Result Apps
@@ -90,4 +92,21 @@ kubectl get svc
 
 
 Vote App — Port 5000
+
 kubectl port-forward svc/vote 5000:5000 --address=0.0.0.0
+
+
+### Create Dashboard Admin User and RBAC:
+vim dashboard-admin.yaml
+
+Apply:
+
+kubectl apply -f dashboard-admin.yaml
+
+Generate login token:
+
+kubectl create token admin-user -n kubernetes-dashboard
+
+Port forward Dashboard:
+
+kubectl port-forward svc/kubernetes-dashboard 8080:443 -n kubernetes-dashboard --address=0.0.0.0
