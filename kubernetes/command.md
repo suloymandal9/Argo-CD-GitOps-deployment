@@ -110,3 +110,33 @@ kubectl create token admin-user -n kubernetes-dashboard
 Port forward Dashboard:
 
 kubectl port-forward svc/kubernetes-dashboard 8080:443 -n kubernetes-dashboard --address=0.0.0.0
+
+### Complete Project Flow
+
+AWS EC2 Ubuntu
+    ↓
+Docker
+    ↓
+Kind Installation
+    ↓
+3-Node Kubernetes Cluster
+    ↓
+kubectl
+    ↓
+Argo CD Installation
+    ↓
+Argo CD Application
+    ↓
+GitHub Repository (k8s-specifications)
+    ↓
+Argo CD Sync
+    ↓
+Voting App Deployment
+    ↓
+Vote + Result + Worker + Redis + PostgreSQL
+    ↓
+GitOps (GitHub Changes → Argo CD Sync → Kubernetes)
+    ↓
+Port Forwarding → Browser Access
+    ↓
+Kubernetes Dashboard
